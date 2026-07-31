@@ -28,8 +28,8 @@
 
   <style>
     *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; overflow: hidden; background: #0e0d0c; }
-    #root { width: 100vw; height: 100vh; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; overflow-y: auto; background: #0e0d0c; }
+    #root { width: 100vw; min-height: 100vh; }
     *::-webkit-scrollbar { display: none; }
   </style>
 </head>
@@ -313,6 +313,51 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
     const [theme, setTheme] = React.useState('dark');
     const scrollRef = React.useRef(null);
     const detailScrollRef = React.useRef(null);
+    const chatBarRef = React.useRef(null);
+    const headerRef = React.useRef(null);
+    // Reserve exactly as much space as the fixed header/chat bar actually
+    // render at — their heights vary with viewport (suggestion pills wrap,
+    // the input grows on short screens, the title font scales), so a
+    // hardcoded guess overlaps cards on shorter/narrower laptop screens.
+    const [chatBarSpace, setChatBarSpace] = React.useState(260);
+    const [headerHeight, setHeaderHeight] = React.useState(120);
+
+    React.useEffect(() => {
+      const el = chatBarRef.current;
+      if (!el) return;
+      const measure = () => setChatBarSpace(el.offsetHeight);
+      measure();
+      const ro = new ResizeObserver(measure);
+      ro.observe(el);
+      window.addEventListener('resize', measure);
+      return () => { ro.disconnect(); window.removeEventListener('resize', measure); };
+    }, [chatMode, page]);
+
+    React.useEffect(() => {
+      const el = headerRef.current;
+      if (!el) return;
+      const measure = () => setHeaderHeight(el.offsetHeight);
+      measure();
+      const ro = new ResizeObserver(measure);
+      ro.observe(el);
+      window.addEventListener('resize', measure);
+      return () => { ro.disconnect(); window.removeEventListener('resize', measure); };
+    }, []);
+
+    // Viewport height, tracked so the card grid can be capped to the space
+    // actually available between the header and the fixed chat bar instead
+    // of assuming it always fits (short laptop screens don't have room for
+    // both at their designed sizes).
+    const [viewportHeight, setViewportHeight] = React.useState(
+      typeof window !== 'undefined' ? window.innerHeight : 900
+    );
+    React.useEffect(() => {
+      const onResize = () => setViewportHeight(window.innerHeight);
+      window.addEventListener('resize', onResize);
+      return () => window.removeEventListener('resize', onResize);
+    }, []);
+    const HEADER_RESERVED = tweaks.chatPos === 'top' ? 280 : headerHeight + 24;
+    const mainMaxHeight = Math.max(220, viewportHeight - HEADER_RESERVED - chatBarSpace - 16);
 
     React.useEffect(() => {
       if (!scrollRef.current) return;
@@ -371,9 +416,9 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
     return (
       <div data-screen-label="Variation A — Constellation" style={{
         width: '100%', minHeight: '100vh', background: palette.bg, color: palette.fg,
-        fontFamily: fonts.body, position: 'relative', overflow: 'hidden',
-        paddingBottom: tweaks.chatPos === 'top' ? 40 : 260,
-        paddingTop: tweaks.chatPos === 'top' ? 280 : 160,
+        fontFamily: fonts.body, position: 'relative',
+        paddingBottom: tweaks.chatPos === 'top' ? 40 : (page === 'home' ? chatBarSpace : 0),
+        paddingTop: tweaks.chatPos === 'top' ? 280 : headerHeight + 24,
         transition: 'background-color 600ms ease, color 600ms ease',
       }}>
         {/* Background */}
@@ -398,6 +443,7 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
 
         {/* Header — fixed, always visible across all pages */}
         <header
+          ref={headerRef}
           onClick={chatMode ? exitChat : page !== 'home' ? () => setPage('home') : undefined}
           style={{
             textAlign: 'center',
@@ -430,10 +476,13 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
           <main style={{
             maxWidth: 1280, margin: '0 auto', padding: '0 32px', position: 'relative', zIndex: 2,
             display: page === 'home' ? 'grid' : 'none', gridTemplateColumns: '1.1fr 1.6fr 1.3fr', gap: 20 * density,
+            alignItems: 'start',
+            maxHeight: page === 'home' ? mainMaxHeight : undefined,
+            overflowY: page === 'home' ? 'auto' : undefined,
             animation: 'fadeIn 300ms ease',
           }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 20 * density }}>
-              <Card style={{ ...cardStyleBase, minHeight: 200 }} accent={palette.accent} muted={palette.muted} border={palette.border}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(10px, 2vh, 20px)' }}>
+              <Card style={{ ...cardStyleBase, minHeight: 'clamp(110px, 16vh, 200px)' }} accent={palette.accent} muted={palette.muted} border={palette.border}
                 onClick={() => setPage('about')} active={page === 'about'}>
                 <CardIcon><PersonIcon /></CardIcon>
                 <CardTitle font={fonts.display}>About</CardTitle>
@@ -446,7 +495,7 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
                 <CardSub muted={palette.muted}>My career.</CardSub>
               </Card>
             </div>
-            <Card style={{ ...cardStyleBase, minHeight: 320 }} accent={palette.accent} muted={palette.muted} border={palette.border}
+            <Card style={{ ...cardStyleBase, minHeight: 'clamp(180px, 28vh, 320px)' }} accent={palette.accent} muted={palette.muted} border={palette.border}
               onClick={() => setPage('projects')} active={page === 'projects'} large>
               <ProjectMarquee projects={data.projects} />
               <div style={{ position: 'absolute', bottom: 24, left: 24, right: 24 }}>
@@ -455,7 +504,7 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
                 <CardSub muted={palette.muted}>Recent Developments</CardSub>
               </div>
             </Card>
-            <Card style={{ ...cardStyleBase, minHeight: 320 }} accent={palette.accent} muted={palette.muted} border={palette.border}
+            <Card style={{ ...cardStyleBase, minHeight: 'clamp(180px, 28vh, 320px)' }} accent={palette.accent} muted={palette.muted} border={palette.border}
               onClick={() => setPage('contact')} active={page === 'contact'}>
               <ContactDoodle />
               <div style={{ position: 'absolute', bottom: 24, left: 24, right: 24 }}>
@@ -545,6 +594,7 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
         {/* Chat bar — always fixed at bottom on home */}
         {page === 'home' && (
           <ChatBar
+            barRef={chatBarRef}
             chatMode={chatMode}
             sending={sending}
             input={input}
@@ -612,9 +662,9 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
   const Card = ({ children, style, onClick, active, large, accent, muted, border }) => (
     <button onClick={onClick} className="portfolio-card" style={{
       ...style,
-      borderRadius: 14, padding: 24, position: 'relative', overflow: 'hidden',
+      borderRadius: 14, padding: 'clamp(14px, 3vh, 24px)', position: 'relative', overflow: 'hidden',
       cursor: 'pointer', textAlign: 'left', color: 'inherit', font: 'inherit',
-      minHeight: large ? 320 : 150,
+      minHeight: (style && style.minHeight) || (large ? 320 : 150),
       transition: 'transform 220ms ease, border-color 220ms ease',
       transform: active ? 'translateY(-2px)' : 'none',
       borderColor: active ? accent : undefined,
@@ -625,11 +675,11 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
   );
 
   const CardIcon = ({ children }) => (
-    <div className="card-visual" style={{ width: 28, height: 28, marginBottom: 20, opacity: 0.9 }}>{children}</div>
+    <div className="card-visual" style={{ width: 28, height: 28, marginBottom: 'clamp(8px, 2vh, 20px)', opacity: 0.9 }}>{children}</div>
   );
 
   const CardTitle = ({ children, font }) => (
-    <h2 style={{ fontFamily: font, fontSize: 28, fontWeight: 600, margin: '0 0 6px', letterSpacing: '-0.01em' }}>{children}</h2>
+    <h2 style={{ fontFamily: font, fontSize: 'clamp(19px, 3vh, 28px)', fontWeight: 600, margin: '0 0 6px', letterSpacing: '-0.01em' }}>{children}</h2>
   );
 
   const CardSub = ({ children, muted }) => (
@@ -1274,10 +1324,11 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
 
   /* ── Chat Bar ── */
 
-  const ChatBar = ({ chatMode, sending, input, setInput, onSubmit, starters, onStarter, palette, botName }) => (
-    <div style={{
+  const ChatBar = ({ barRef, chatMode, sending, input, setInput, onSubmit, starters, onStarter, palette, botName }) => (
+    <div ref={barRef} style={{
       position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 50,
-      padding: '60px 80px 36px', pointerEvents: 'none',
+      padding: 'clamp(24px, 5vh, 60px) clamp(20px, 6vw, 80px) clamp(16px, 3vh, 36px)',
+      pointerEvents: 'none',
       background: `linear-gradient(to top, ${palette.bg} 60%, transparent 100%)`,
     }}>
       <div style={{ maxWidth: 'clamp(640px, 72vw, 1600px)', margin: '0 auto', padding: '0 32px', pointerEvents: 'auto' }}>
@@ -1286,16 +1337,21 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
         {!chatMode && (
           <>
             <div style={{
-              textAlign: 'center', marginBottom: 18,
+              textAlign: 'center', marginBottom: 'clamp(10px, 2vh, 18px)',
               fontSize: 20, fontWeight: 600, letterSpacing: '0.04em',
               color: palette.accent,
             }}>
               Ask {botName}
             </div>
-            <div style={{ display: 'flex', gap: 8, justifyContent: 'center', marginBottom: 16, flexWrap: 'wrap' }}>
+            {/* Single scrollable row instead of wrapping — a wrapped 2nd line
+                would grow the bar's height and eat into the card area above. */}
+            <div style={{
+              display: 'flex', gap: 8, justifyContent: 'flex-start', marginBottom: 'clamp(10px, 2vh, 16px)',
+              flexWrap: 'nowrap', overflowX: 'auto', scrollbarWidth: 'none',
+            }}>
               {starters.map((s, i) => (
                 <button key={i} onClick={() => onStarter(s)} style={{
-                  fontSize: 13, padding: '7px 16px', borderRadius: 999,
+                  fontSize: 13, padding: '7px 16px', borderRadius: 999, flexShrink: 0,
                   background: 'transparent', border: `1px solid ${palette.theme === 'dark' ? 'rgba(255,255,255,0.18)' : palette.border}`,
                   color: palette.muted, cursor: 'pointer',
                   transition: 'border-color 150ms, color 150ms', fontFamily: 'inherit',
