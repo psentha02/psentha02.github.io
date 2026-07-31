@@ -11,13 +11,20 @@ Personal portfolio site for Praveen Sentha. Dark constellation theme with a live
 
 ```
 psentha02.github.io/
-├── index.html          # The entire site — one self-contained file
-├── Sentha_Family_2.jpg # Profile photo used in the About card
-├── worker/             # Cloudflare Worker — PravGPT backend
-│   ├── src/index.js    # Knowledge base, system prompt, Groq proxy
-│   └── wrangler.toml   # Cloudflare config
+├── index.html                        # The entire live site — one self-contained file
+├── Sentha_Family_2.jpg               # Profile photo used in the About card
+├── Praveen_Sentha_Resume.pdf         # Linked from the site's resume download
+├── agent_workflow_architecture.svg   # Diagram used in the Agent Workflow Runner project card
+├── LICENSE.txt                       # MIT
+├── worker/                           # Cloudflare Worker — PravGPT backend (live, see below)
+│   ├── src/index.js                  # Knowledge base, system prompt, Groq proxy
+│   └── wrangler.toml                 # Cloudflare config
+├── langchain_rag/                    # Experimental LangChain + FAISS RAG backend — not deployed or wired up
+├── claude_design/                    # Design exploration source (three variations); "Constellation" became the live site
 └── README.md
 ```
+
+`index.html` is the only file that determines the live site's behavior — everything else is an asset, a backend, or design history.
 
 ---
 
@@ -64,6 +71,11 @@ Dark/light mode toggled by the dangling pendant orb (top-right corner). State li
 ```
 Browser → Cloudflare Worker → Groq API (llama-3.3-70b-versatile)
 ```
+
+> `langchain_rag/` in this repo is a separate, experimental RAG backend (LangChain +
+> FAISS, deployable to Hugging Face Spaces) — it is **not** wired up to the live site.
+> The Worker talks directly to Groq using the full-context approach described below.
+> See `langchain_rag/README.md` if you want to stand it up instead.
 
 1. The user types a message. `usePravGPT` sends `POST /chat` to the Worker with the conversation history as a `messages` array.
 2. The **Cloudflare Worker** (`worker/src/index.js`):
