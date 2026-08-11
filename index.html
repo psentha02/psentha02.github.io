@@ -631,13 +631,6 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
             0%, 100% { opacity: 0.3; }
             50% { opacity: 0.9; }
           }
-          .portfolio-card .card-visual {
-            transition: transform 500ms cubic-bezier(0.34, 1.9, 0.64, 1);
-            transform-origin: left center;
-          }
-          .portfolio-card:hover .card-visual {
-            transform: scale(1.7);
-          }
           @keyframes msgDot {
             0%, 60%, 100% { opacity: 0.35; transform: scale(0.8); }
             30% { opacity: 1; transform: scale(1.2); }
@@ -689,7 +682,11 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
   );
 
   const CardIcon = ({ children }) => (
-    <div className="card-visual" style={{ width: 28, height: 28, marginBottom: 'clamp(8px, 2vh, 20px)', opacity: 0.9 }}>{children}</div>
+    // Not .card-visual — that class drives the 1.7x hover-zoom meant for the
+    // Projects card's marquee art. It isn't attached to the marquee at all,
+    // only here, so hovering any card ballooned this small corner icon
+    // (with a springy overshoot easing) right into the artwork above it.
+    <div style={{ width: 28, height: 28, marginBottom: 'clamp(8px, 2vh, 20px)', opacity: 0.9 }}>{children}</div>
   );
 
   const CardTitle = ({ children, font }) => (
