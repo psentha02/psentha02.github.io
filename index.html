@@ -726,9 +726,14 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
 
   const ProjectMarquee = ({ projects }) => {
     const tiles = [...projects, ...projects];
+    // top pulled down from 24 to 34 and height tightened from 140 to 120
+    // (exactly the tile height, no leftover slack) — the tiles were
+    // crowding the card's top-left/top-right corners, so the hover border
+    // blended into the artwork there instead of reading clearly against
+    // the plain card background like it does on the other 3 sides.
     return (
       <div style={{
-        position: 'absolute', top: 24, left: 0, right: 0, height: 140,
+        position: 'absolute', top: 34, left: 0, right: 0, height: 120,
         maskImage: 'linear-gradient(90deg, transparent, black 10%, black 90%, transparent)',
         WebkitMaskImage: 'linear-gradient(90deg, transparent, black 10%, black 90%, transparent)',
         overflow: 'hidden',
