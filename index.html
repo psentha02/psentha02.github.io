@@ -483,7 +483,12 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
             maxWidth: 1280, margin: '0 auto', padding: isNarrow ? '0 20px' : '0 32px', position: 'relative', zIndex: 2,
             display: page === 'home' ? 'grid' : 'none',
             gridTemplateColumns: isNarrow ? '1fr' : '1.1fr 1.6fr 1.3fr', gap: 20 * density,
-            alignItems: 'start',
+            // Default grid behavior (stretch) — Projects/Contact fill the
+            // row to match the taller About+Work column instead of sizing
+            // to their own minHeight, so all three columns stay bottom-
+            // aligned. mainMaxHeight + overflowY below is what actually
+            // keeps things from overflowing a short viewport; alignItems
+            // isn't load-bearing for that, so it's safe to leave at default.
             maxHeight: page === 'home' ? mainMaxHeight : undefined,
             overflowY: page === 'home' ? 'auto' : undefined,
             animation: 'fadeIn 300ms ease',
