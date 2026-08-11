@@ -531,6 +531,7 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
             onChatExit={() => chatMode ? exitChat() : setPage('home')}
             chatMode={chatMode}
             palette={palette}
+            isNarrow={isNarrow}
           />
         )}
 
@@ -595,6 +596,7 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
             fonts={fonts}
             onNavigate={setPage}
             scrollRef={detailScrollRef}
+            isNarrow={isNarrow}
           />
         )}
 
@@ -862,12 +864,21 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
     return null;
   };
 
-  const Sidebar = ({ active, onNavigate, onChatExit, chatMode, palette }) => {
+  const Sidebar = ({ active, onNavigate, onChatExit, chatMode, palette, isNarrow }) => {
     const [hovered, setHovered] = React.useState(null);
     const isChatActive = active === 'chat';
     const isHovChat = hovered === 'chat' && !isChatActive;
+    // On narrow screens the left-center rail has nowhere to go without
+    // sitting on top of page text (there isn't enough width to reserve a
+    // clear column for it), so it docks as a horizontal bar at the bottom
+    // instead — the same pattern mobile nav bars use.
     return (
-      <nav style={{
+      <nav style={isNarrow ? {
+        position: 'fixed', left: '50%', bottom: 16, top: 'auto', transform: 'translateX(-50%)',
+        display: 'flex', flexDirection: 'row', gap: 8, zIndex: 30,
+        background: `${palette.surface}cc`, backdropFilter: 'blur(8px)',
+        border: `1px solid ${palette.border}`, borderRadius: 999, padding: 8,
+      } : {
         position: 'fixed', left: 24, top: '50%', transform: 'translateY(-50%)',
         display: 'flex', flexDirection: 'column', gap: 8, zIndex: 30,
         background: `${palette.surface}cc`, backdropFilter: 'blur(8px)',
@@ -898,7 +909,9 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
           );
         })}
         {/* Divider + chat button */}
-        <div style={{ width: 24, height: 1, background: palette.border, margin: '2px auto' }} />
+        <div style={isNarrow
+          ? { width: 1, height: 24, background: palette.border, margin: 'auto 2px' }
+          : { width: 24, height: 1, background: palette.border, margin: '2px auto' }} />
         <button
           onClick={onChatExit}
           onMouseEnter={() => setHovered('chat')}
@@ -921,9 +934,9 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
     );
   };
 
-  const DetailPage = ({ which, data, palette, fonts, onNavigate, scrollRef }) => {
+  const DetailPage = ({ which, data, palette, fonts, onNavigate, scrollRef, isNarrow }) => {
     const content = {
-      about: <AboutDetail data={data} palette={palette} fonts={fonts} />,
+      about: <AboutDetail data={data} palette={palette} fonts={fonts} isNarrow={isNarrow} />,
       work: <WorkDetail data={data} palette={palette} fonts={fonts} />,
       projects: <ProjectsDetail data={data} palette={palette} fonts={fonts} />,
       contact: <ContactDetail data={data} palette={palette} fonts={fonts} />,
@@ -934,7 +947,10 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
         position: 'absolute', inset: 0, overflowY: 'auto', zIndex: 20,
         animation: 'fadePage 250ms ease',
       }}>
-        <div style={{ maxWidth: 760, margin: '0 auto', padding: '170px 32px 80px' }}>
+        {/* Bottom padding clears the sidebar's bottom-docked bar on narrow
+            screens; left/right just need to stay off its own edges there
+            since the sidebar isn't on the side anymore. */}
+        <div style={{ maxWidth: 760, margin: '0 auto', padding: isNarrow ? '150px 20px 100px' : '170px 32px 80px' }}>
           {content}
         </div>
         <style>{`@keyframes fadePage { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }`}</style>
@@ -952,14 +968,25 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
     <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: palette.muted, margin: '36px 0 16px', borderBottom: `1px solid ${palette.border}`, paddingBottom: 10 }}>{children}</h3>
   );
 
-  const AboutDetail = ({ data, palette, fonts }) => (
+  const AboutDetail = ({ data, palette, fonts, isNarrow }) => (
     <div style={{ WebkitFontSmoothing: 'antialiased', marginTop: 32 }}>
 
       <div style={{ position: 'relative' }}>
+        {/* The photo normally floats in the margin to the left of the
+            column — there's only room for that once the column is centered
+            with wide gutters. On narrow screens there is no gutter, so it
+            sits in normal flow above the heading instead of going missing
+            off-canvas. */}
         <img
           src="./Sentha_Family_2.jpg"
           alt="Praveen Sentha"
-          style={{
+          style={isNarrow ? {
+            display: 'block', margin: '0 auto 20px',
+            width: 120, height: 120, borderRadius: '50%',
+            objectFit: 'cover', objectPosition: 'center 20%',
+            border: `3px solid ${palette.border}`,
+            boxShadow: '0 4px 24px rgba(0,0,0,0.4)',
+          } : {
             position: 'absolute',
             left: -190,
             top: -12,
