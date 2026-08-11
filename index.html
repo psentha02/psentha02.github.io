@@ -480,7 +480,12 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
         {/* Card grid — hidden in chatMode */}
         {!chatMode && (
           <main style={{
-            maxWidth: 1280, margin: '0 auto', padding: isNarrow ? '0 20px' : '0 32px', position: 'relative', zIndex: 2,
+            // 4px on top only — main clips its own overflow (see maxHeight/
+            // overflowY below), and the top-row cards sit flush against
+            // that clip boundary. Their hover state lifts them via
+            // translateY(-2px), which without this buffer pushes the top
+            // border 2px past main's own edge and main clips it clean off.
+            maxWidth: 1280, margin: '0 auto', padding: isNarrow ? '4px 20px 0' : '4px 32px 0', position: 'relative', zIndex: 2,
             display: page === 'home' ? 'grid' : 'none',
             gridTemplateColumns: isNarrow ? '1fr' : '1.1fr 1.6fr 1.3fr', gap: 20 * density,
             // Default grid behavior (stretch) — Projects/Contact fill the
