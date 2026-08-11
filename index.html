@@ -344,18 +344,24 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
       return () => { ro.disconnect(); window.removeEventListener('resize', measure); };
     }, []);
 
-    // Viewport height, tracked so the card grid can be capped to the space
+    // Viewport size, tracked so the card grid can be capped to the space
     // actually available between the header and the fixed chat bar instead
     // of assuming it always fits (short laptop screens don't have room for
-    // both at their designed sizes).
+    // both at their designed sizes), and so the 3-column layout can stack
+    // into one column on narrow/phone-width screens instead of squeezing
+    // three columns into a width that only fits one.
     const [viewportHeight, setViewportHeight] = React.useState(
       typeof window !== 'undefined' ? window.innerHeight : 900
     );
+    const [viewportWidth, setViewportWidth] = React.useState(
+      typeof window !== 'undefined' ? window.innerWidth : 1280
+    );
     React.useEffect(() => {
-      const onResize = () => setViewportHeight(window.innerHeight);
+      const onResize = () => { setViewportHeight(window.innerHeight); setViewportWidth(window.innerWidth); };
       window.addEventListener('resize', onResize);
       return () => window.removeEventListener('resize', onResize);
     }, []);
+    const isNarrow = viewportWidth < 760;
     const HEADER_RESERVED = tweaks.chatPos === 'top' ? 280 : headerHeight + 24;
     const mainMaxHeight = Math.max(220, viewportHeight - HEADER_RESERVED - chatBarSpace - 16);
 
@@ -474,8 +480,9 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
         {/* Card grid — hidden in chatMode */}
         {!chatMode && (
           <main style={{
-            maxWidth: 1280, margin: '0 auto', padding: '0 32px', position: 'relative', zIndex: 2,
-            display: page === 'home' ? 'grid' : 'none', gridTemplateColumns: '1.1fr 1.6fr 1.3fr', gap: 20 * density,
+            maxWidth: 1280, margin: '0 auto', padding: isNarrow ? '0 20px' : '0 32px', position: 'relative', zIndex: 2,
+            display: page === 'home' ? 'grid' : 'none',
+            gridTemplateColumns: isNarrow ? '1fr' : '1.1fr 1.6fr 1.3fr', gap: 20 * density,
             alignItems: 'start',
             maxHeight: page === 'home' ? mainMaxHeight : undefined,
             overflowY: page === 'home' ? 'auto' : undefined,
