@@ -938,7 +938,7 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
     const content = {
       about: <AboutDetail data={data} palette={palette} fonts={fonts} isNarrow={isNarrow} />,
       work: <WorkDetail data={data} palette={palette} fonts={fonts} />,
-      projects: <ProjectsDetail data={data} palette={palette} fonts={fonts} />,
+      projects: <ProjectsDetail data={data} palette={palette} fonts={fonts} isNarrow={isNarrow} />,
       contact: <ContactDetail data={data} palette={palette} fonts={fonts} />,
     }[which];
     const label = NAV_ITEMS.find(n => n.id === which)?.label || '';
@@ -1140,7 +1140,7 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
     { gradient: 'linear-gradient(135deg, #7c2d12 0%, #ea580c 100%)', Icon: ProjIcon3 },
   ];
 
-  const ProjectDetailView = ({ project, meta, palette, fonts, onBack }) => {
+  const ProjectDetailView = ({ project, meta, palette, fonts, onBack, isNarrow }) => {
     const { Icon } = meta;
     const [lightbox, setLightbox] = React.useState(false);
     return (
@@ -1166,7 +1166,7 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
             <div style={{ fontSize: 15, color: 'rgba(255,255,255,0.78)', lineHeight: 1.4 }}>{project.tagline}</div>
           </div>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 220px', gap: 36, alignItems: 'start' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: isNarrow ? '1fr' : '1fr 220px', gap: 36, alignItems: 'start' }}>
           <div>
             <h3 style={{ fontFamily: fonts.display, fontSize: 22, color: palette.fg, margin: '0 0 14px' }}>About</h3>
             <p style={{ fontSize: 15, lineHeight: 1.82, color: palette.fg, opacity: 0.86, margin: 0 }}>{project.description}</p>
@@ -1229,7 +1229,7 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
     );
   };
 
-  const ProjectsDetail = ({ data, palette, fonts }) => {
+  const ProjectsDetail = ({ data, palette, fonts, isNarrow }) => {
     const [selected, setSelected] = React.useState(null);
     if (selected !== null) {
       return (
@@ -1238,6 +1238,7 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
           meta={PROJ_META[selected] || PROJ_META[0]}
           palette={palette} fonts={fonts}
           onBack={() => setSelected(null)}
+          isNarrow={isNarrow}
         />
       );
     }
@@ -1347,7 +1348,11 @@ ${JSON.stringify(window.PORTFOLIO_DATA, null, 2)}
       </a>
 
       {/* Grid of other links */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+      {/* minmax(0, 1fr), not plain 1fr — a bare 1fr track won't shrink a
+          flex-row child below its content's natural width, so the ellipsis
+          truncation on ContactCard never kicked in and the 2nd column blew
+          out past the viewport on narrow screens. */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 12 }}>
         <ContactCard icon={<ContactIconLinkedIn />} label="LinkedIn" value={data.contact.linkedin} href={`https://${data.contact.linkedin}`} palette={palette} />
         <ContactCard icon={<ContactIconGitHub />} label="GitHub" value={data.contact.github} href={`https://${data.contact.github}`} palette={palette} />
         <ContactCard icon={<ContactIconGlobe />} label="Website" value={data.contact.website} href={`https://${data.contact.website}`} palette={palette} />
