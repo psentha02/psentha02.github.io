@@ -16,7 +16,7 @@ His career sits at the intersection of large-scale infrastructure and applied AI
 
 ## What Makes Praveen Stand Out
 
-Praveen bridges two worlds that rarely overlap: deep infrastructure expertise (5,000+ ESXi hosts, 20+ global data centers) and hands-on production AI/LLM experience (built a LangChain agent that cut director-level analysis time by 90%). This combination is rare and valuable for companies building AI-powered infrastructure tooling, MLOps platforms, or any organization trying to bring intelligence to their systems layer.
+Praveen bridges two worlds that rarely overlap: deep infrastructure expertise and hands-on production AI/LLM experience (built a LangChain agent that cut director-level analysis time by 90%). This combination is rare and valuable for companies building AI-powered infrastructure tooling, MLOps platforms, or any organization trying to bring intelligence to their systems layer.
 
 He is not an academic AI practitioner — he shipped a production LLM agent at Qualcomm that real directors use daily to answer plain-English questions about a global server fleet. The agent writes SQL, executes it, and returns answers. It runs in production.
 

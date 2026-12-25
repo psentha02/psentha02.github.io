@@ -1,70 +1,39 @@
 # PravGPT Worker
 
-Cloudflare Worker that proxies chat requests from psentha02.github.io to Groq's LLM API.
-The Groq API key lives only in this Worker — never in the static site.
+Cloudflare Worker between the site and Groq. It holds the API key, limits abuse, and streams answers.
 
-## One-time setup
+## Deploy
 
-### 1. Accounts (both free, no credit card)
-- Cloudflare: https://cloudflare.com → create account
-- Groq: https://console.groq.com → create account → API Keys → Create key
+From the repo root:
 
-### 2. Install Wrangler
 ```bash
-npm install -g wrangler
-wrangler login
+npx wrangler login                                              # once
+npx wrangler secret put GROQ_API_KEY --config worker/wrangler.toml   # once
+npm run deploy:worker
+curl https://pravgpt.pravgpt.workers.dev/health                 # expect "ok":true
+npm run eval
 ```
 
-### 3. Store the Groq API key as a secret
-```bash
-cd worker/
-wrangler secret put GROQ_API_KEY
-# paste your key when prompted
-```
+## API
 
-### 4. Deploy
-```bash
-wrangler deploy
-```
+**`POST /chat`** with `{ "messages": [{ "role": "user", "content": "..." }], "stream": true }`
 
-Wrangler prints the Worker URL, e.g.:
-```
-https://pravgpt.<your-subdomain>.workers.dev
-```
+- With `stream: true`: server-sent events, `{"text":"..."}` pieces, then `{"done":true}` or `{"error":"interrupted"}`.
+- Without it: `{ "reply": "..." }`.
+- Errors: `{ "error": code, "message": text }` with status 400, 403, 413, 429, or 502.
 
-### 5. Update the frontend
-In `index.html`, find this line near the top of the PravGPT script block:
+**`GET /health`** returns 200 when Groq still serves every configured model, otherwise 503. It uses no tokens.
 
-```js
-const PRAVGPT_ENDPOINT = 'REPLACE_WITH_YOUR_WORKER_URL/chat';
-```
+## When a model is retired
 
-Replace `REPLACE_WITH_YOUR_WORKER_URL` with your Worker URL from step 4.
+Groq gives about two months' notice at https://console.groq.com/docs/deprecations. Change `MODELS` in `src/config.js`, deploy, and run the evals. Both current models accept `reasoning_effort: "low"`; check that a replacement does too.
 
-### 6. Test
-```bash
-curl -X POST https://pravgpt.<your-subdomain>.workers.dev/chat \
-  -H 'Origin: https://psentha02.github.io' \
-  -H 'Content-Type: application/json' \
-  -d '{"messages":[{"role":"system","content":"You are a test."},{"role":"user","content":"Say hello."}]}'
-```
+## Limits
 
-You should get `{"reply":"Hello!"}` (or similar).
+- Per visitor: 8 messages a minute (Cloudflare binding) and 20 per 5 minutes (in memory, best effort).
+- Per message: 6,000 characters. Older history is trimmed to 12 messages and 10,000 characters, but a pasted job description is always kept.
+- Groq's free tier allows about 100 requests a day per model. Repeated opening questions are cached for an hour to save some of it.
 
-## Local dev
-```bash
-wrangler dev
-# Worker runs on http://localhost:8787
-```
+## Test locally
 
-Then temporarily add `http://localhost:8787` as the endpoint in index.html for testing.
-
-## Model
-Currently using `llama-3.3-70b-versatile` on Groq's free tier (~1,000 req/day).
-For higher throughput, switch to `llama-3.1-8b-instant` (~14,400 req/day) by editing
-`MODEL` in `src/index.js`.
-
-## Rate limits enforced by this Worker
-- Max 20 requests per IP per 5 minutes
-- Max 22 messages per request
-- Max 20,000 total characters across all messages
+`npm test` covers the Worker with a mocked Groq. To run it for real, put `GROQ_API_KEY=...` in `worker/.dev.vars` (git-ignored) and run `npm run dev:worker`.

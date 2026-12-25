@@ -1,0 +1,18 @@
+{
+  "name": "psentha02.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node site/build.mjs",
+    "dev": "node site/build.mjs --watch",
+    "test": "node --test --experimental-test-coverage --test-coverage-exclude='**/test/**' 'worker/test/*.test.js' 'site/test/*.test.js'",
+    "dev:worker": "wrangler dev --config worker/wrangler.toml",
+    "deploy:worker": "wrangler deploy --config worker/wrangler.toml",
+    "eval": "node worker/evals/run.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

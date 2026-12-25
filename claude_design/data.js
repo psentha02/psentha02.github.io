@@ -11,7 +11,7 @@ window.PORTFOLIO_DATA = {
 
   about: {
     short: "Infrastructure engineer turning servers, telemetry, and LLMs into reliable systems.",
-    long: "I'm an Infrastructure Engineer at Qualcomm working on server lifecycle automation — everything from racking new hardware to building LangChain agents that let directors ask plain-English questions about our fleet. Currently pursuing an M.S. in CS (AI track) at Georgia Tech while shipping production tooling that touches 5,000+ ESXi hosts and 20+ global data centers.",
+    long: "I'm an Infrastructure Engineer at Qualcomm working on server lifecycle automation — everything from racking new hardware to building LangChain agents that let directors ask plain-English questions about our fleet. Currently pursuing an M.S. in CS (AI track) at Georgia Tech while shipping production tooling for ESXi hosts across global data centers.",
     interests: ["Distributed systems", "LLM agents & RAG", "Observability", "Tennis", "Scouting"],
   },
 
@@ -35,11 +35,11 @@ window.PORTFOLIO_DATA = {
       location: "San Diego, CA",
       dates: "Feb 2024 – Present",
       highlights: [
-        "Delivered ~100 production servers across 20+ global data centers — owning procurement-to-production lifecycle and validating firmware, BIOS, and out-of-band management for customer-facing engineering workloads.",
+        "Delivered production servers across global data centers — owning procurement-to-production lifecycle and validating firmware, BIOS, and out-of-band management for customer-facing engineering workloads.",
         "Built a LangChain + Anthropic LLM + FAISS natural-language text-to-SQL agent with a semantic layer for infrastructure resources, cutting time-to-insight for RCA by ~90%.",
         "Enabled continuous infrastructure telemetry ingestion (~100K+ rows / 30-min cadence) using PowerShell and Python workflows orchestrated through Azure DevOps CI/CD.",
         "Drove director-level capacity planning by designing a structured SQL data model and delivering Grafana dashboards and alerting for CPU, memory, and storage optimization.",
-        "Secured credentials for 5,000+ ESXi hosts (400+ monthly net-new onboardings) by leading CyberArk PAM onboarding with automated password vaulting and rotation.",
+        "Secured credentials for ESXi hosts by leading CyberArk PAM onboarding with automated password vaulting and rotation.",
       ],
     },
     {

@@ -6,10 +6,7 @@
 Praveen's primary role at Qualcomm covers end-to-end server lifecycle automation across a global, enterprise-scale data center footprint. He owns everything from physical server procurement to the AI agents that make the infrastructure queryable.
 
 ### Scale of the Environment
-- 5,000+ ESXi hosts under management
-- 20+ global data centers
-- ~100 production servers delivered (procurement to production)
-- 400+ monthly net-new host onboardings
+- Production servers delivered from procurement to production
 
 ### AI / LLM Agent — Flagship Achievement
 Praveen designed and built a production natural-language to SQL agent using LangChain, Anthropic's Claude API, and FAISS vector search. The agent sits on top of a semantic layer over infrastructure data — engineers and directors type plain-English questions like "Which servers in Singapore are running outdated firmware?" and the agent writes the SQL, runs it, and returns the answer.
@@ -27,10 +24,10 @@ Praveen built continuous infrastructure telemetry ingestion pipelines that proce
 Designed structured SQL data models and Grafana dashboards for director-level capacity planning covering CPU, memory, and storage optimization. These dashboards are used for strategic decisions about server procurement across Qualcomm's global data center fleet.
 
 ### CyberArk PAM and Security
-Led CyberArk PAM (Privileged Access Management) onboarding for 5,000+ ESXi hosts, implementing automated password vaulting and rotation. This secured credentials at scale and eliminated manual credential management for the monthly onboarding of 400+ net-new hosts.
+Led CyberArk PAM (Privileged Access Management) onboarding for ESXi hosts, implementing automated password vaulting and rotation. This secured credentials at scale and eliminated manual credential management for newly onboarded hosts.
 
 ### Server Lifecycle Ownership
-Delivered approximately 100 production servers across 20+ global data centers. Owned the complete lifecycle: procurement, validation of firmware and BIOS settings, out-of-band management configuration (iDRAC/iLO), and handoff for customer-facing engineering workloads.
+Delivered production servers across global data centers. Owned the complete lifecycle: procurement, validation of firmware and BIOS settings, out-of-band management configuration (iDRAC/iLO), and handoff for customer-facing engineering workloads.
 
 ---
 

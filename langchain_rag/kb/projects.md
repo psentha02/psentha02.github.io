@@ -4,7 +4,7 @@
 **Stack: LangChain, Anthropic Claude, FAISS, PostgreSQL, Python**
 
 ### Problem
-Qualcomm's infrastructure team managed server data across 20+ global data centers in SQL databases. Extracting insights required an analyst who could write SQL — this created a bottleneck for director-level decisions that needed quick answers about fleet status, firmware versions, capacity, and anomalies.
+Qualcomm's infrastructure team managed server data across global data centers in SQL databases. Extracting insights required an analyst who could write SQL — this created a bottleneck for director-level decisions that needed quick answers about fleet status, firmware versions, capacity, and anomalies.
 
 ### What Praveen Built
 A production natural-language to SQL agent with a semantic layer over infrastructure data. The system uses:
@@ -43,7 +43,7 @@ Hunch demonstrates that Praveen can build a complete consumer-facing product end
 
 ### What It Does
 Continuous infrastructure telemetry ingestion processing 100,000+ rows of server data every 30 minutes. The pipeline:
-- Collects telemetry from servers across 20+ global data centers using distributed low-latency ingestion VMs
+- Collects telemetry from servers across global data centers using distributed low-latency ingestion VMs
 - Runs on a 30-minute cadence with Azure DevOps CI/CD orchestration
 - Includes validation checks to catch data quality issues before they hit dashboards
 - Feeds automated alerting for anomalies in CPU, memory, and storage utilization

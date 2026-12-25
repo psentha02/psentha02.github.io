@@ -14,7 +14,7 @@ Praveen is currently based in San Diego, CA. For the right opportunity, he is op
 
 ## How many years of experience does Praveen have?
 
-Praveen graduated in December 2023 and has been a full-time Infrastructure Engineer at Qualcomm since February 2024. Including his two internships (Stryker 2022, Qualcomm 2023), he has been building production software since 2022. His experience is concentrated and high-impact — he has built systems managing 5,000+ servers and a production LLM agent used by Qualcomm directors.
+Praveen graduated in December 2023 and has been a full-time Infrastructure Engineer at Qualcomm since February 2024. Including his two internships (Stryker 2022, Qualcomm 2023), he has been building production software since 2022. His experience is concentrated and high-impact — he has built systems for infrastructure automation and LLM agents.
 
 ## What type of role is Praveen best suited for?
 
@@ -35,7 +35,7 @@ Praveen built a production LangChain agent at Qualcomm — one of the most compl
 
 ## Has Praveen worked at large companies or startups?
 
-Qualcomm (40,000+ employees) is his primary experience — a large, global semiconductor company. He has also built his own product (Hunch) as an independent project, showing he can operate in both structured enterprise environments and as a self-directed builder.
+Qualcomm is his primary experience — a large, global semiconductor company. He has also built his own product (Hunch) as an independent project, showing he can operate in both structured enterprise environments and as a self-directed builder.
 
 ## What is Hunch?
 

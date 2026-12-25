@@ -16,3 +16,9 @@ node_modules/
 
 # Build artifacts
 faiss_index/
+
+# Wrangler local secrets
+.dev.vars
+
+# Claude Code local settings
+.claude/settings.local.json

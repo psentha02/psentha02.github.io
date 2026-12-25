@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" font-family="Inter, system-ui, sans-serif"><title>Agent Workflow Runner architecture</title><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#90c4ff"/></marker></defs><style>.t{fill:#fff;font-size:17px;font-weight:600;text-anchor:middle}.s{fill:#a9bedd;font-size:13.5px;text-anchor:middle}.l{fill:#c5d8f5;font-size:13.5px}.a{fill:none;stroke:#90c4ff;stroke-width:1.8;marker-end:url(#m)}.d{stroke-dasharray:5 5}.g{fill:#90c4ff;font-size:15px;font-weight:600}</style><rect width="1120" height="600" fill="#080e1c"/>
+<rect x="190" y="30" width="900" height="540" rx="20" fill="#0c1428" stroke="#29407a"/><text x="214" y="60" class="g">Kubernetes cluster (Helm chart)</text>
+<rect x="24" y="120" width="120" height="70" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="84.0" y="152.0" class="t">Client</text><text x="84.0" y="172.0" class="s">POST /tasks</text>
+<rect x="230" y="120" width="170" height="70" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="315.0" y="152.0" class="t">FastAPI server</text><text x="315.0" y="172.0" class="s">Deployment</text>
+<rect x="500" y="120" width="170" height="70" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="585.0" y="152.0" class="t">Redis queue</text><text x="585.0" y="172.0" class="s">StatefulSet + volume</text>
+<rect x="810" y="120" width="230" height="70" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="925.0" y="152.0" class="t">Job launcher</text><text x="925.0" y="172.0" class="s">Deployment, scoped RBAC</text>
+<path d="M144 155H228" class="a"/><text x="0" y="0" class="l" text-anchor="middle"></text>
+<path d="M400 155H498" class="a"/><text x="449" y="143" class="l" text-anchor="middle">push task</text>
+<path d="M670 155H808" class="a"/><text x="739" y="143" class="l" text-anchor="middle">next task</text>
+<rect x="430" y="270" width="610" height="170" rx="16" fill="#1d130f" stroke="#c94a08"/><text x="452" y="298" class="g" style="fill:#ffb184">Worker Pod, one Kubernetes Job per task</text>
+<rect x="452" y="335" width="115" height="70" rx="12" fill="#33190d" stroke="#c94a08"/><text x="509.5" y="367.0" class="t">Plan</text><text x="509.5" y="387.0" class="s">Claude</text>
+<rect x="597" y="335" width="115" height="70" rx="12" fill="#33190d" stroke="#c94a08"/><text x="654.5" y="367.0" class="t">Search</text><text x="654.5" y="387.0" class="s">optional</text>
+<rect x="742" y="335" width="115" height="70" rx="12" fill="#33190d" stroke="#c94a08"/><text x="799.5" y="367.0" class="t">Reason</text><text x="799.5" y="387.0" class="s">Claude</text>
+<rect x="887" y="335" width="115" height="70" rx="12" fill="#33190d" stroke="#c94a08"/><text x="944.5" y="367.0" class="t">Write</text><text x="944.5" y="387.0" class="s">Claude</text>
+<path d="M567 370H595" class="a"/>
+<path d="M712 370H740" class="a"/>
+<path d="M857 370H885" class="a"/>
+<path d="M510 405v14H945v-12" class="a d"/>
+<path d="M925 190V268" class="a"/><text x="937" y="236" class="l" text-anchor="start">create Job</text>
+<path d="M585 270V192" class="a"/><text x="573" y="236" class="l" text-anchor="end">answer + trace</text>
+<rect x="230" y="475" width="170" height="70" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="315.0" y="507.0" class="t">Prometheus</text><text x="315.0" y="527.0" class="s">scrapes every 15s</text>
+<rect x="500" y="475" width="170" height="70" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="585.0" y="507.0" class="t">Grafana</text><text x="585.0" y="527.0" class="s">dashboards</text>
+<path d="M315 475V192" class="a"/><text x="303" y="336" class="l" text-anchor="end">metrics</text>
+<path d="M500 510H402" class="a"/><text x="451" y="498" class="l" text-anchor="middle">PromQL</text>
+</svg>

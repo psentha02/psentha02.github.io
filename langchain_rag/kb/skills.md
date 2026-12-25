@@ -3,7 +3,7 @@
 ## Programming Languages
 
 - **Python** — Primary language for automation, data pipelines, LLM agents, and scripting. Used daily at Qualcomm.
-- **PowerShell** — Extensive use for Windows server automation, telemetry collection, and infrastructure scripting at Qualcomm across 5,000+ ESXi hosts.
+- **PowerShell** — Extensive use for Windows server automation, telemetry collection, and infrastructure scripting at Qualcomm across ESXi hosts.
 - **SQL** — Advanced proficiency. Designed production data models, wrote complex queries, built semantic SQL layers for LLM agents. Uses PostgreSQL and MS SQL Server.
 - **Go** — Working knowledge.
 - **Java** — Proficient.
@@ -14,7 +14,7 @@
 ## Infrastructure and Virtualization
 
 Deep hands-on expertise managing enterprise-scale VMware environments:
-- **VMware ESXi, vCenter** — Managing 5,000+ hosts, firmware validation, BIOS configuration, vCenter operations
+- **VMware ESXi, vCenter** — Managing hosts, firmware validation, BIOS configuration, vCenter operations
 - **Hyper-V, SCVMM** — Microsoft virtualization stack
 - **Azure Local** (formerly Azure Stack HCI)
 - **VDI and Cloud PCs** — Virtual desktop infrastructure

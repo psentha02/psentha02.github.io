@@ -1,0 +1,13 @@
+# Fails, and so emails the repo owner, when PravGPT's Worker is down or Groq has retired a model.
+# GitHub pauses scheduled workflows after 60 days without repo activity; it emails before it does.
+name: Agent health
+on:
+  schedule:
+    - cron: '17 15 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl --silent --show-error --fail-with-body --retry 3 --retry-all-errors --max-time 30 https://pravgpt.pravgpt.workers.dev/health

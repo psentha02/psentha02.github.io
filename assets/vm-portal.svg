@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 372" font-family="Inter, system-ui, sans-serif"><title>Self-service VM portal, simplified architecture</title><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#90c4ff"/></marker></defs><style>.t{fill:#fff;font-size:17px;font-weight:600;text-anchor:middle}.s{fill:#a9bedd;font-size:13.5px;text-anchor:middle}.l{fill:#c5d8f5;font-size:13.5px}.a{fill:none;stroke:#90c4ff;stroke-width:1.8;marker-end:url(#m)}.b{marker-start:url(#m)}</style><rect width="1120" height="372" fill="#080e1c"/><rect x="40" y="60" width="210" height="74" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="145.0" y="94.0" class="t">React portal</text><text x="145.0" y="114.0" class="s">requests, status, owners</text>
+<rect x="360" y="60" width="210" height="74" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="465.0" y="94.0" class="t">FastAPI backend</text><text x="465.0" y="114.0" class="s">request handling</text>
+<path d="M250 97H358" class="a b"/>
+<rect x="680" y="60" width="190" height="74" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="775.0" y="94.0" class="t">Azure DevOps</text><text x="775.0" y="114.0" class="s">deployment pipeline</text>
+<path d="M570 97H678" class="a"/><text x="624" y="86" class="l" text-anchor="middle">trigger</text>
+<rect x="680" y="240" width="190" height="74" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="775.0" y="274.0" class="t">Azure Local</text><text x="775.0" y="294.0" class="s">VM is deployed</text>
+<path d="M775 134V238" class="a"/>
+<rect x="940" y="240" width="150" height="74" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="1015.0" y="274.0" class="t">“VM ready”</text><text x="1015.0" y="294.0" class="s">email to the user</text>
+<path d="M870 277H938" class="a"/>
+<rect x="360" y="240" width="210" height="74" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="465.0" y="274.0" class="t">SQL Server</text><text x="465.0" y="294.0" class="s">database</text>
+<path d="M465 134V238" class="a b"/>
+<rect x="40" y="240" width="210" height="74" rx="12" fill="#33190d" stroke="#c94a08"/><text x="145.0" y="274.0" class="t">LangGraph agent</text><text x="145.0" y="294.0" class="s">guides and escalates</text>
+<path d="M145 134V238" class="a b"/></svg>

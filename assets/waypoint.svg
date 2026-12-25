@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 505" font-family="Inter, system-ui, sans-serif"><title>Waypoint, simplified architecture</title><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#90c4ff"/></marker></defs><style>.t{fill:#fff;font-size:17px;font-weight:600;text-anchor:middle}.s{fill:#a9bedd;font-size:13.5px;text-anchor:middle}.l{fill:#c5d8f5;font-size:13.5px}.a{fill:none;stroke:#90c4ff;stroke-width:1.8;marker-end:url(#m)}.b{marker-start:url(#m)}</style><rect width="1120" height="505" fill="#080e1c"/><rect x="40" y="60" width="220" height="74" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="150.0" y="94.0" class="t">React app</text><text x="150.0" y="114.0" class="s">tracker, dashboard, chat</text>
+<rect x="40" y="230" width="220" height="74" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="150.0" y="264.0" class="t">Azure single sign-on</text><text x="150.0" y="284.0" class="s">requestor and admin roles</text>
+<path d="M150 230V136" class="a"/><text x="162" y="188" class="l" text-anchor="start">sign in</text>
+<rect x="400" y="60" width="220" height="74" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="510.0" y="94.0" class="t">FastAPI backend</text><text x="510.0" y="114.0" class="s">same access rules for chat</text>
+<path d="M260 97H398" class="a b"/>
+<rect x="400" y="230" width="220" height="74" rx="12" fill="#33190d" stroke="#c94a08"/><text x="510.0" y="264.0" class="t">LangGraph agent</text><text x="510.0" y="284.0" class="s">ReAct, several tools</text>
+<path d="M510 134V228" class="a b"/>
+<rect x="400" y="400" width="220" height="74" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="510.0" y="434.0" class="t">Langfuse</text><text x="510.0" y="454.0" class="s">traces every run</text>
+<path d="M510 304V398" class="a"/>
+<rect x="800" y="30" width="280" height="74" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="940.0" y="64.0" class="t">SQL Server</text><text x="940.0" y="84.0" class="s">orders and parsed quote values</text>
+<rect x="800" y="130" width="280" height="74" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="940.0" y="164.0" class="t">Azure Blob Storage</text><text x="940.0" y="184.0" class="s">quote files</text>
+<rect x="800" y="230" width="280" height="74" rx="12" fill="#33190d" stroke="#c94a08"/><text x="940.0" y="264.0" class="t">Human approval</text><text x="940.0" y="284.0" class="s">before any action</text>
+<rect x="800" y="400" width="280" height="74" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="940.0" y="434.0" class="t">ServiceNow and quote requests</text><text x="940.0" y="454.0" class="s">actions</text>
+<path d="M620 85C700 85 710 67 798 67" class="a b"/>
+<path d="M620 109C700 109 710 167 798 167" class="a b"/>
+<path d="M620 267H798" class="a"/><text x="709" y="256" class="l" text-anchor="middle">wants to act</text>
+<path d="M940 304V398" class="a"/><text x="952" y="356" class="l" text-anchor="start">approved</text>
+<rect x="40" y="400" width="220" height="74" rx="12" fill="#111c36" stroke="#4a6fb5"/><text x="150.0" y="434.0" class="t">Status sources</text><text x="150.0" y="454.0" class="s">ServiceNow, ERP, shipping</text>
+<path d="M260 437H330V120H398" class="a"/></svg>
