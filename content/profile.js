@@ -11,7 +11,7 @@ export const profile = {
   name: 'Praveen Sentha',
   role: 'Infrastructure & AI Engineer',
   titles: ['AI Engineer', 'Infrastructure Architect', 'Problem Solver', 'Sports Enthusiast'],
-  positioning: 'I build AI agents and internal platforms that replace manual infrastructure workflows, and I operate them in production.',
+  positioning: 'Building AI agents that replace manual infrastructure workflows in production environments.',
   location: 'San Diego, CA',
   citizenship: 'U.S. Citizen',
   siteUrl: 'https://psentha02.github.io',
@@ -26,14 +26,14 @@ export const profile = {
 
   about: {
     paragraphs: [
-      "Hey, I'm Praveen. I'm a software engineer on Qualcomm's virtual infrastructure services team, from the Bay Area, currently based in San Diego. Aside from Cloud Infrastructure, my interests include Agentic AI, MLOps, and Cybersecurity to name a few. I'm passionate about building systems that have a real impact, learning new skills, and solving problems in new areas.",
+      "Hey, I'm Praveen. I'm a software engineer on Qualcomm's virtual infrastructure services team, from the Bay Area, currently based in San Diego. Aside from Cloud Infrastructure, my interests include Agentic AI, MLOps, Cybersecurity, and Forward Deployed Engineering, to name a few. I'm passionate about building systems that have a real impact, learning new skills, and solving problems in new areas.",
       "When I'm not automating systems or building agents, I'm an athlete, food enthusiast, and traveller.",
     ],
     currently: [
       'Building AI agents and internal platforms at Qualcomm',
       'Studying AI and ML theory in Georgia Tech’s online M.S. in Computer Science',
     ],
-    interests: ['Distributed Systems', 'LLM Agents & RAG', 'Cloud Infrastructure', 'Observability', 'Prediction Markets', 'MLOps', 'Algorithmic Trading', 'Cybersecurity'],
+    interests: ['Distributed Systems', 'LLM Agents & RAG', 'Forward Deployed Engineering', 'Cloud Infrastructure', 'Observability', 'Prediction Markets', 'MLOps', 'Algorithmic Trading', 'Cybersecurity'],
   },
 
   education: [

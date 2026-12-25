@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { afterEach, beforeEach, mock, test } from 'node:test';
 import worker, { resetHealth } from '../src/index.js';
 import { MODELS } from '../src/config.js';
-import { resetLimits } from '../src/limits.js';
+import { isRateLimited, resetLimits, visitorKey } from '../src/limits.js';
 import { buildKnowledge } from '../src/knowledge.js';
 import { readSSE } from '../../shared/sse.js';
 import { profile } from '../../content/profile.js';
@@ -189,4 +189,32 @@ test('the knowledge base covers the whole profile', () => {
   for (const p of profile.projects) assert.ok(kb.includes(p.name) && kb.includes(p.outcomes[0]));
   for (const e of profile.experience) assert.ok(kb.includes(e.title));
   assert.ok(!kb.includes('**') && !kb.includes('undefined'));
+});
+
+test('IPv6 visitors are counted by /64 network', () => {
+  assert.equal(visitorKey('203.0.113.9'), '203.0.113.9');
+  assert.equal(visitorKey('2001:db8:0:1::5'), visitorKey('2001:DB8:0:1:aaaa:bbbb:cccc:dddd'));
+  assert.equal(visitorKey('2001:db8::1'), visitorKey('2001:0db8:0:0:9::'));
+  assert.notEqual(visitorKey('2001:db8:0:1::5'), visitorKey('2001:db8:0:2::5'));
+});
+
+test('one visitor cannot use up the day', async () => {
+  const results = [];
+  for (let i = 0; i < 51; i += 1) results.push(await isRateLimited('1.2.3.4', {}, i * 10 * 60_000));
+  assert.equal(results.indexOf(true), 50);
+  assert.equal(await isRateLimited('5.6.7.8', {}, 0), false);
+});
+
+test('an oversized body without Content-Length is refused before it is all read', async () => {
+  let sentChunks = 0;
+  const body = new ReadableStream({
+    pull(c) {
+      sentChunks += 1;
+      if (sentChunks > 100) c.close(); else c.enqueue(new Uint8Array(16_000));
+    },
+  });
+  const res = await worker.fetch(new Request('https://w.dev/chat', { method: 'POST', headers: { Origin: ORIGIN }, body, duplex: 'half' }), env);
+  assert.equal(res.status, 413);
+  assert.equal(res.headers.get('X-Content-Type-Options'), 'nosniff');
+  assert.ok(sentChunks < 10);
 });

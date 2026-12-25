@@ -39,13 +39,22 @@ function newestWithin(turns, budget) {
   return kept;
 }
 
+/** Stops reading at the limit, since Content-Length can be missing. */
+async function readBody(request) {
+  const decoder = new TextDecoder();
+  let size = 0;
+  let text = '';
+  for await (const bytes of request.body ?? []) {
+    size += bytes.byteLength;
+    if (size > MAX_BODY_BYTES) throw new RequestError(413, 'too_long', 'That message is too long.');
+    text += decoder.decode(bytes, { stream: true });
+  }
+  return text + decoder.decode();
+}
+
 /** Returns { history, question, stream }. Client-supplied system messages are dropped. */
 export async function parseChatRequest(request) {
-  if (Number(request.headers.get('Content-Length')) > MAX_BODY_BYTES) {
-    throw new RequestError(413, 'too_long', 'That message is too long.');
-  }
-  const raw = await request.text();
-  if (raw.length > MAX_BODY_BYTES) throw new RequestError(413, 'too_long', 'That message is too long.');
+  const raw = await readBody(request);
 
   let body;
   try {

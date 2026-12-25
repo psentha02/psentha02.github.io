@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { afterEach, mock, test } from 'node:test';
 import { profile } from '../../content/profile.js';
@@ -106,5 +107,18 @@ test('internal work never exposes links, counts, or spend', () => {
   for (const f of files) {
     const hit = readFileSync(new URL(f, root), 'utf8').match(restricted);
     assert.equal(hit, null, `${f}: ${hit?.[0]}`);
+  }
+});
+
+test('every built page has a policy that allows its own inline scripts and no others', () => {
+  const root = new URL('../../', import.meta.url);
+  for (const file of ['404.html', ...SITE_PATHS.map((p) => `${p.slice(1)}index.html`)]) {
+    const html = readFileSync(new URL(file, root), 'utf8');
+    const policy = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
+    const scripts = policy?.match(/script-src ([^;]+)/)?.[1];
+    assert.ok(scripts, file);
+    assert.doesNotMatch(scripts, /unsafe/);
+    const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    for (const code of inline) assert.ok(scripts.includes(createHash('sha256').update(code).digest('base64')), file);
   }
 });

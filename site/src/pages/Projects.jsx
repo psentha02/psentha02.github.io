@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react';
 import { findProject, profile } from '../../../content/profile.js';
 import { Lightbox } from '../components/Lightbox.jsx';
+import { Tabs } from '../components/Tabs.jsx';
 import { WaypointSample } from '../components/WaypointSample.jsx';
 import { ProjectIcon } from '../components/icons.jsx';
 import { Link } from '../router.jsx';
@@ -25,21 +27,49 @@ const List = ({ items, className = '' }) => (
   <ul className={`project-list ${className}`}>{items.map((p) => <li key={p.slug}><Banner project={p} /></li>)}</ul>
 );
 
-export const Projects = () => (
-  <>
-    <h1>Projects</h1>
-    <h2>Work at Qualcomm</h2>
-    <p>Internal tools, shown with simplified diagrams and sample data.</p>
-    <List items={featured} className="featured" />
-    <List items={otherWork} />
-    <h2>Personal projects</h2>
-    <p>Built outside work, with code or a live app you can open.</p>
-    <List items={personal} />
-  </>
-);
+const TABS = [
+  {
+    id: 'work',
+    label: 'Work',
+    panel: (
+      <>
+        <p>Internal tools at Qualcomm, shown with simplified diagrams and sample data.</p>
+        <List items={featured} className="featured" />
+        <List items={otherWork} />
+      </>
+    ),
+  },
+  {
+    id: 'personal',
+    label: 'Personal',
+    panel: (
+      <>
+        <p>Built outside work, with code or a live app you can open.</p>
+        <List items={personal} />
+      </>
+    ),
+  },
+];
+
+let lastTab = 'work'; // so "All projects" and the back button return to the tab you came from
+
+export function Projects() {
+  const [tab, setTab] = useState(lastTab);
+  const select = (id) => {
+    lastTab = id;
+    setTab(id);
+  };
+  return (
+    <>
+      <h1>Projects</h1>
+      <Tabs label="Project type" tabs={TABS} selected={tab} onSelect={select} />
+    </>
+  );
+}
 
 export function Project({ slug, onAsk, sending }) {
   const p = findProject(slug);
+  useEffect(() => { lastTab = p.group; }, [p.group]);
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
     <article>

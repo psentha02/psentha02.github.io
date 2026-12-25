@@ -1,26 +1,40 @@
-import { RATE_LIMIT, REPLY_CACHE } from './config.js';
+import { MAX_TRACKED_WINDOWS, RATE_LIMITS, REPLY_CACHE } from './config.js';
 
 // Module-level state lives as long as the isolate. It is a best-effort second layer:
 // the CHAT_LIMITER binding does the per-location enforcement.
 const hits = new Map();
 const replies = new Map();
 
-function overWindow(ip, now) {
-  const entry = hits.get(ip);
-  if (!entry || now - entry.start > RATE_LIMIT.windowMs) {
-    if (hits.size >= RATE_LIMIT.maxTrackedIps) hits.delete(hits.keys().next().value);
-    hits.delete(ip);
-    hits.set(ip, { count: 1, start: now });
+/** An IPv6 visitor controls a whole /64, so count that instead of the single address. */
+export function visitorKey(ip) {
+  if (!ip.includes(':') || ip.includes('.')) return ip;
+  const [head, tail] = ip.toLowerCase().split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const zeros = tail === undefined ? [] : Array(Math.max(0, 8 - left.length - right.length)).fill('0');
+  const network = [...left, ...zeros, ...right].slice(0, 4).map((group) => group.replace(/^0+(?=.)/, ''));
+  return `${network.join(':')}::/64`;
+}
+
+function overWindow(visitor, { max, windowMs }, now) {
+  const key = `${windowMs} ${visitor}`;
+  const entry = hits.get(key);
+  if (!entry || now - entry.start > windowMs) {
+    if (hits.size >= MAX_TRACKED_WINDOWS) hits.delete(hits.keys().next().value);
+    hits.delete(key);
+    hits.set(key, { count: 1, start: now });
     return false;
   }
-  hits.set(ip, { ...entry, count: entry.count + 1 });
-  return entry.count >= RATE_LIMIT.max;
+  hits.set(key, { ...entry, count: entry.count + 1 });
+  return entry.count >= max;
 }
 
 export async function isRateLimited(ip, env, now = Date.now()) {
-  if (overWindow(ip, now)) return true;
+  const visitor = visitorKey(ip);
+  const over = RATE_LIMITS.map((limit) => overWindow(visitor, limit, now)); // count in every window
+  if (over.includes(true)) return true;
   if (!env.CHAT_LIMITER) return false;
-  const { success } = await env.CHAT_LIMITER.limit({ key: ip });
+  const { success } = await env.CHAT_LIMITER.limit({ key: visitor });
   return !success;
 }
 

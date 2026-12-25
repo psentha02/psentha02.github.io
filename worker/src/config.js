@@ -20,6 +20,11 @@ export const MAX_HISTORY_MESSAGES = 12;
 export const MAX_HISTORY_CHARS = 10_000;
 export const DOCUMENT_CHARS = 1_500; // a user message this long is a pasted document, kept in history
 
-export const RATE_LIMIT = { max: 20, windowMs: 5 * 60_000, maxTrackedIps: 5_000 };
+// Every window applies. The daily one stops a single visitor using up Groq's ~100 requests a day.
+export const RATE_LIMITS = [
+  { max: 20, windowMs: 5 * 60_000 },
+  { max: 50, windowMs: 24 * 60 * 60_000 },
+];
+export const MAX_TRACKED_WINDOWS = 10_000;
 export const REPLY_CACHE = { ttlMs: 60 * 60_000, maxEntries: 50 };
 export const HEALTH_CACHE_MS = 5 * 60_000;

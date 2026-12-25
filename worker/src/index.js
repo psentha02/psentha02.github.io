@@ -14,7 +14,7 @@ const corsHeaders = (origin) => ({
 
 const json = (body, status, headers = {}) => new Response(JSON.stringify(body), {
   status,
-  headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...headers },
+  headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...headers },
 });
 
 const failure = (err) => (err.busy
@@ -70,7 +70,7 @@ function eventStream(first, rest) {
 async function handleChat(request, env, cors) {
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
   if (await isRateLimited(ip, env)) {
-    return json({ error: 'rate_limited', message: 'Too many messages. Try again in a few minutes.' }, 429, cors);
+    return json({ error: 'rate_limited', message: 'Too many messages. Please try again later.' }, 429, cors);
   }
   const chat = await parseChatRequest(request);
   const pieces = answer(chat, env);
@@ -78,7 +78,7 @@ async function handleChat(request, env, cors) {
 
   if (chat.stream) {
     return new Response(eventStream(first.value, pieces), {
-      headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', ...cors },
+      headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...cors },
     });
   }
   let reply = first.value;
