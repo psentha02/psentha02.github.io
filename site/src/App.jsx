@@ -40,7 +40,7 @@ function Shell() {
       {route.page !== 'home' && <Link href="/" className="wordmark">{profile.name}</Link>}
       <main id="main" tabIndex={-1} className={`page page-${route.page}`} key={path}><Page chat={chat} /></main>
       {route.page !== 'chat' && route.page !== 'home' && (
-        <footer><span>{profile.name}, {profile.location}</span><a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a></footer>
+        <footer><span>{profile.name}</span><a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a></footer>
       )}
     </>
   );
