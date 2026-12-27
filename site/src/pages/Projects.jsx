@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { findProject, profile } from '../../../content/profile.js';
 import { Lightbox } from '../components/Lightbox.jsx';
 import { Tabs } from '../components/Tabs.jsx';
-import { WaypointSample } from '../components/WaypointSample.jsx';
 import { ProjectIcon } from '../components/icons.jsx';
 import { Link } from '../router.jsx';
 
@@ -29,17 +28,6 @@ const List = ({ items, className = '' }) => (
 
 const TABS = [
   {
-    id: 'work',
-    label: 'Work',
-    panel: (
-      <>
-        <p>Internal tools at Qualcomm, shown with simplified diagrams and sample data.</p>
-        <List items={featured} className="featured" />
-        <List items={otherWork} />
-      </>
-    ),
-  },
-  {
     id: 'personal',
     label: 'Personal',
     panel: (
@@ -49,9 +37,20 @@ const TABS = [
       </>
     ),
   },
+  {
+    id: 'work',
+    label: 'Work',
+    panel: (
+      <>
+        <p>Internal tools at Qualcomm, shown with simplified diagrams.</p>
+        <List items={featured} className="featured" />
+        <List items={otherWork} />
+      </>
+    ),
+  },
 ];
 
-let lastTab = 'work'; // so "All projects" and the back button return to the tab you came from
+let lastTab = 'personal'; // so "All projects" and the back button return to the tab you came from
 
 export function Projects() {
   const [tab, setTab] = useState(lastTab);
@@ -94,7 +93,6 @@ export function Project({ slug, onAsk, sending }) {
           <ul className="tags">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
         </aside>
       </div>
-      {p.slug === 'waypoint' && <WaypointSample />}
       {p.image && <Lightbox {...p.image} caption={p.group === 'work' ? 'Simplified architecture' : 'Architecture'} />}
       <Link href={`/projects/${next.slug}/`} className="next">Next: {next.name} →</Link>
     </article>

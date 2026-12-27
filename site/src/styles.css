@@ -171,13 +171,6 @@ a.banner { transition: translate .2s, box-shadow .2s; } a.banner:hover { transla
 .case { display: grid; grid-template-columns: 1fr 230px; gap: 44px; } .case h2 { margin-top: 32px; }
 .case aside { padding-top: 34px; } .case aside .button { width: 100%; margin-bottom: 10px; } .case aside h2 { font-size: 20px; margin-top: 20px; }
 .tags li { padding: 4px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; }
-/* Waypoint sample */
-.sample { margin: 44px 0 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
-.sample figcaption { padding: 14px 20px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 14px; } .sample figcaption strong { margin-right: 8px; }
-.sample .scroll { overflow-x: auto; } .sample table { width: 100%; border-collapse: collapse; font-size: 14px; } .sample th, .sample td { padding: 10px 20px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); } .sample th { color: var(--muted); font-weight: 500; }
-.sample .status { padding: 2px 10px; border-radius: 99px; background: var(--raised); color: var(--ink); }
-.sample .talk { display: grid; gap: 12px; padding: 18px 20px; font-size: 15px; } .sample .talk p { margin: 0; } .sample .q { justify-self: end; padding: 8px 14px; border-radius: 14px 14px 3px; background: var(--raised); color: var(--ink); }
-.approve { padding: 12px 16px; border: 1px dashed var(--accent); border-radius: 12px; }
 .diagram { margin: 44px 0 0; } .diagram img { display: block; width: 100%; border-radius: 14px; }
 .diagram > button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; } .diagram figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; }
 dialog { width: min(1300px, 94vw); max-width: none; padding: 0; border: 0; background: none; cursor: zoom-out; } dialog::backdrop { background: #000d; }
