@@ -43,13 +43,6 @@ export const profile = {
 
   honors: ['Eagle Scout', 'Varsity Tennis Captain', 'Azure Fundamentals certified'],
 
-  metrics: [
-    { value: 'Weeks to days', label: 'from server arrival to handover, with Waypoint' },
-    { value: '~10 min', label: 'from VM request to “VM ready”, down from about 1 hour' },
-    { value: '~90%', label: 'less time to insight in root cause analysis' },
-    { value: '100K+ rows', label: 'of telemetry ingested every 30 minutes' },
-  ],
-
   experience: [
     {
       id: 'qualcomm',

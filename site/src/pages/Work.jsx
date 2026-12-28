@@ -8,7 +8,6 @@ export const Work = () => (
       <h1>Work</h1>
       <a className="button" href={profile.resume} download><Icon name="download" size={17} />Download resume</a>
     </div>
-    <dl className="metrics">{profile.metrics.map((m) => <div key={m.label}><dt>{m.label}</dt><dd>{m.value}</dd></div>)}</dl>
     <ol className="timeline">
       {profile.experience.map((e) => (
         <li key={e.id}>
