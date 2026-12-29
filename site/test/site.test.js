@@ -83,7 +83,7 @@ test('every link the offline answers produce is allowed', () => {
 
 test('skill evidence matches the profile, projects before jobs', () => {
   const ids = (skill) => placesUsing(skill).map((p) => p.id);
-  assert.deepEqual(ids('Claude'), ['text-to-sql-agent', 'agent-workflow-runner', 'qualcomm']);
+  assert.deepEqual(ids('Claude'), ['text-to-sql-agent', 'incident-triage-agent', 'agent-workflow-runner', 'qualcomm']);
   assert.deepEqual(ids('Langfuse'), ['waypoint']);
   assert.deepEqual(ids('Neo4j'), []);
 });

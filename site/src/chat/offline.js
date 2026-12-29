@@ -12,6 +12,7 @@ const projectTopics = {
   waypoint: /waypoint|procure|server order|quote/i,
   'vm-portal': /vm portal|self.?service|virtual machine/i,
   'text-to-sql-agent': /text.?to.?sql|sql agent|natural.language/i,
+  'incident-triage-agent': /incident|triage/i,
   'agent-workflow-runner': /workflow runner|agent runner|kubernetes|k8s/i,
   hunch: /hunch|prediction|market/i,
   'observability-platform': /observab|telemetry|pipeline|grafana|dashboard|capacity/i,

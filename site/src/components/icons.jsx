@@ -24,6 +24,7 @@ const PROJECT_PATHS = {
   waypoint: <><path d="M22 38s12-10.5 12-20a12 12 0 0 0-24 0c0 9.5 12 20 12 20z" /><path d="m17 18 4 4 7-8" /></>,
   'vm-portal': <><rect x="6" y="8" width="32" height="22" rx="3" /><path d="M16 37h12m-6-7v7" /><path d="M22 14v10m-5-5h10" /></>,
   'observability-platform': <><path d="m6 32 6-10 7 5 8-14 6 6 5-9" /><path d="M6 37h32" opacity=".4" /></>,
+  'incident-triage-agent': <><path d="M19.4 9.5 6.6 31.5A3 3 0 0 0 9.2 36h25.6a3 3 0 0 0 2.6-4.5L24.6 9.5a3 3 0 0 0-5.2 0z" /><path d="M22 17v8m0 5v.01" /></>,
   'agent-workflow-runner': <><circle cx="22" cy="22" r="5" /><circle cx="22" cy="8" r="3.5" /><circle cx="35" cy="29" r="3.5" /><circle cx="9" cy="29" r="3.5" /><path d="M22 17v-5.5m4.3 12.8 5.4 2.8m-14-2.8-5.4 2.8" opacity=".7" /></>,
   pravgpt: <><path d="M36 26a4 4 0 0 1-4 4H16l-8 7V12a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4z" /><path d="M22 13.5 23.7 18l4.3 1.5-4.3 1.5L22 25.5 20.3 21 16 19.5l4.3-1.5z" /></>,
 };

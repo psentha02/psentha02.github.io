@@ -77,6 +77,7 @@ footer { max-width: 1240px; margin: 40px auto 0; padding: 24px var(--gutter) 36p
 .p-waypoint { background: linear-gradient(135deg, #0a3a5c, #0b74b0); }
 .p-vm-portal { background: linear-gradient(135deg, #4a1236, #ad2d72); }
 .p-observability-platform { background: linear-gradient(135deg, #251540, #6d28d9); }
+.p-incident-triage-agent { background: linear-gradient(135deg, #4a0d1c, #b0203c); }
 .p-agent-workflow-runner { background: linear-gradient(135deg, #7c2d12, #c94a08); }
 .p-pravgpt { background: linear-gradient(135deg, #1b2a4d, #47689f); }
 
